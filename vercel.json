@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/subway-api/:path*",
+      "destination": "http://swopenapi.seoul.go.kr/api/subway/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

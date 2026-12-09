@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const BASE_URL = 'http://swopenapi.seoul.go.kr/api/subway'
+const BASE_URL = '/subway-api'
 
 export const fetchArrivals = async (apiName) => {
   const key = import.meta.env.VITE_SUBWAY_API_KEY
