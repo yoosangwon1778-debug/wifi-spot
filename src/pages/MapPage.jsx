@@ -4,6 +4,7 @@ import ArrivalPanel from '../components/ArrivalPanel'
 import LineBadge from '../components/LineBadge'
 import stations from '../assets/stations.json'
 import { fetchArrivals } from '../api/subway'
+import { useFavoritesContext } from '../contexts/FavoritesContext'
 
 const MapPage = () => {
   const [q, setQ] = useState('')
@@ -13,6 +14,7 @@ const MapPage = () => {
   const [error, setError] = useState('')
   const [updatedAt, setUpdatedAt] = useState('')
   const requestRef = useRef(0)
+  const { toggle, isFavorite } = useFavoritesContext()
 
   const filtered = useMemo(() => {
     const keyword = q.trim()
@@ -62,7 +64,7 @@ const MapPage = () => {
           />
         </div>
         <div className='grid h-[45vh] lg:h-auto lg:flex-1'>
-          <MapView />
+          <MapView selectedSpot={selected} spots={filtered} />
         </div>
       </section>
       <aside className='flex min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:order-first'>
@@ -93,7 +95,22 @@ const MapPage = () => {
                   : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
               }`}
             >
-              <div className='truncate text-sm font-semibold'>{s.name}</div>
+              <div className='flex items-center justify-between gap-2'>
+                <div className='truncate text-sm font-semibold'>{s.name}</div>
+                <span
+                  role='button'
+                  aria-label={isFavorite(s) ? '즐겨찾기 해제' : '즐겨찾기 추가'}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    toggle(s)
+                  }}
+                  className={`shrink-0 text-lg leading-none ${
+                    isFavorite(s) ? 'text-rose-500' : 'text-slate-300 hover:text-rose-400'
+                  }`}
+                >
+                  {isFavorite(s) ? '❤' : '♡'}
+                </span>
+              </div>
               <div className='mt-1.5 flex flex-wrap gap-1'>
                 {s.lines.map((line) => (
                   <LineBadge key={line} line={line} />
