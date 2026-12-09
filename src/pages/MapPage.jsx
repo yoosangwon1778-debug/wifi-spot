@@ -53,16 +53,18 @@ const MapPage = () => {
   return (
     <div className='grid gap-4 lg:h-[calc(100vh-2rem)] lg:grid-cols-[360px_minmax(0,1fr)]'>
       <section className='flex min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm'>
-        <div className='min-h-56 border-b border-slate-100 lg:max-h-[55%] lg:min-h-64'>
-          <ArrivalPanel
-            station={selected}
-            arrivals={arrivals}
-            loading={loading}
-            error={error}
-            updatedAt={updatedAt}
-            onRefresh={() => loadArrivals(selected)}
-          />
-        </div>
+        {selected && (
+          <div className='border-b border-slate-100 lg:max-h-[55%]'>
+            <ArrivalPanel
+              station={selected}
+              arrivals={arrivals}
+              loading={loading}
+              error={error}
+              updatedAt={updatedAt}
+              onRefresh={() => loadArrivals(selected)}
+            />
+          </div>
+        )}
         <div className='grid h-[45vh] lg:h-auto lg:flex-1'>
           <MapView selectedSpot={selected} spots={filtered} />
         </div>

@@ -1,6 +1,7 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import useKakaoLoader from '../hooks/useKakaoLoader'
 
+const MARKER_LEVEL = 5
 const makeInfo = (spot) => `
   <div class="p-2 min-w-[140px]">
     <div class="font-semibold text-sm">${spot.name}역</div>
@@ -14,6 +15,18 @@ const MapView = ({ selectedSpot, spots = [] }) => {
     const markersRef = useRef([])
     const infoRef = useRef(null)
     const { ready, error } = useKakaoLoader()
+
+    const [zoomLevel, setZoomLevel] = useState(8)
+
+    const showMarkersByLevel = () => {
+        const map = mapInstanceRef.current
+        if (!map) return
+
+        const visible = map.getLevel() <= MARKER_LEVEL
+        markersRef.current.forEach((m) => m.setMap(visible ? map : null))
+
+        if (!visible && infoRef.current) infoRef.current.close()
+    }
 
     useEffect(() => {
         if (!ready || !mapRef.current || mapInstanceRef.current) return
@@ -29,12 +42,18 @@ const MapView = ({ selectedSpot, spots = [] }) => {
             zIndex: 10,
             removable: true
         })
+
+        kakao.maps.event.addListener(mapInstanceRef.current, 'zoom_changed', () => {
+            setZoomLevel(mapInstanceRef.current.getLevel())
+            showMarkersByLevel()
+        })
     }, [ready])
 
     useEffect(() => {
         if (!ready || !selectedSpot || !mapInstanceRef.current) return
 
         const map = mapInstanceRef.current
+        map.relayout()
         const { lat, lng } = selectedSpot
 
         if (!lat || !lng) return
@@ -43,6 +62,7 @@ const MapView = ({ selectedSpot, spots = [] }) => {
         const position = new window.kakao.maps.LatLng(Number(lat), Number(lng))
         map.setCenter(position)
         map.setLevel(4)
+        showMarkersByLevel()
 
         const marker = markersRef.current.find(
             (m) => m.spot?.id === selectedSpot.id
@@ -65,7 +85,7 @@ const MapView = ({ selectedSpot, spots = [] }) => {
             if (!spot.lat || !spot.lng) return
 
             const position = new window.kakao.maps.LatLng(Number(spot.lat), Number(spot.lng))
-            const marker = new window.kakao.maps.Marker({ position, map })
+            const marker = new window.kakao.maps.Marker({ position })
 
             marker.spot = spot
             markersRef.current.push(marker)
@@ -77,11 +97,17 @@ const MapView = ({ selectedSpot, spots = [] }) => {
                 }
             })
         })
+        showMarkersByLevel()
     }, [ready, spots])
 
     return (
         <div className='relative h-full w-full'>
             <div ref={mapRef} className='h-full w-full' />
+            {ready && zoomLevel > MARKER_LEVEL && (
+                <div className='pointer-events-none absolute left-1/2 top-3 z-10 -translate-x-1/2 rounded-full bg-white/90 px-3 py-1.5 text-xs text-slate-600 shadow'>
+                    지도를 확대하거나 목록에서 역을 고르면 마커가 보여요
+                </div>
+            )}
             {!ready && (
                 <div className='absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-50 p-6 text-center'>
                     <div className='text-sm font-semibold text-slate-700'>
