@@ -4,9 +4,11 @@ import Layout from "../components/Layout"
 import MapPage from "../pages/MapPage"
 import FavoritesPage from "../pages/FavoritesPage"
 import AboutPage from "../pages/AboutPage"
+import { FavoritesProvider } from "../contexts/FavoritesContext"
 function App() {
 
   return (
+    <FavoritesProvider>
     <Routes>
       <Route element={<Layout/>}>
         <Route path="/" element={<Navigate to="/map" replace/>}/>
@@ -16,6 +18,7 @@ function App() {
       </Route>
         <Route path="*" element={<Navigate to="/map" replace/>}/>
     </Routes>
+    </FavoritesProvider>
   )
 }
 
