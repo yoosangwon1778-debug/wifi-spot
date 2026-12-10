@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import MapView from '../components/MapView'
+import MapView, { getDirectionUrl } from '../components/MapView'
 import ArrivalPanel from '../components/ArrivalPanel'
 import LineBadge from '../components/LineBadge'
 import stations from '../assets/stations.json'
@@ -118,6 +118,15 @@ const MapPage = () => {
                   <LineBadge key={line} line={line} />
                 ))}
               </div>
+              <a
+                href={getDirectionUrl(s)}
+                target='_blank'
+                rel='noreferrer'
+                onClick={(e) => e.stopPropagation()}
+                className='mt-2 inline-block rounded bg-yellow-300 px-2 py-0.5 text-xs font-semibold text-slate-900'
+              >
+                길찾기
+              </a>
             </li>
           ))}
           {filtered.length === 0 && (

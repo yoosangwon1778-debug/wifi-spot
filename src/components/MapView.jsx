@@ -2,10 +2,15 @@ import React, { useEffect, useRef, useState } from 'react'
 import useKakaoLoader from '../hooks/useKakaoLoader'
 
 const MARKER_LEVEL = 5
+
+export const getDirectionUrl = (spot) =>
+    `https://map.kakao.com/link/to/${encodeURIComponent(spot.name + '역')},${spot.lat},${spot.lng}`
+
 const makeInfo = (spot) => `
   <div class="p-2 min-w-[140px]">
     <div class="font-semibold text-sm">${spot.name}역</div>
     <div class="text-xs text-slate-500 mt-1">${spot.lines.join(' · ')}</div>
+    <a href="${getDirectionUrl(spot)}" target="_blank" rel="noreferrer" class="mt-2 inline-block rounded bg-yellow-300 px-2 py-0.5 text-xs font-semibold text-slate-900">길찾기</a>
   </div>
 `
 
