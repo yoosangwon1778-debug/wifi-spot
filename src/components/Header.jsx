@@ -11,14 +11,17 @@ const Header = () => {
       <div className='flex h-full items-center px-2 lg:flex-col lg:items-stretch lg:px-3 lg:py-5'>
         <NavLink to="/map" className={'mb-8 hidden lg:flex flex-col items-center gap-1'}>
           <div className='flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm'>
-            <svg viewBox="0 0 24 24" className='h-5 w-5' fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <path d="M2 8.5a15 15 0 0 1 20 0" />
-              <path d="M5.5 12.5a10 10 0 0 1 13 0" />
-              <path d="M9 16.3a5 5 0 0 1 6 0" />
-              <circle cx="12" cy="20" r="1" fill="currentColor" />
+            <svg viewBox="0 0 24 24" className='h-6 w-6' fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="5" y="3" width="14" height="14" rx="3" />
+              <path d="M5 10h14" />
+              <path d="M12 3v7" />
+              <circle cx="9" cy="13.5" r="0.8" fill="currentColor" />
+              <circle cx="15" cy="13.5" r="0.8" fill="currentColor" />
+              <path d="M8 17l-2 4" />
+              <path d="M16 17l2 4" />
             </svg>
           </div>
-          <div className='text-xs font-bold tracking-tight'>Wifi Spot</div>
+          <div className='text-xs font-bold tracking-tight'>Subway</div>
         </NavLink>
         <nav className='flex w-full gap-1 lg:flex-col lg:gap-2'>
           <NavLink to="/map"
